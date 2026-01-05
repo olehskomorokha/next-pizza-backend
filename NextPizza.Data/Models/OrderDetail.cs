@@ -1,3 +1,4 @@
+
 namespace NextPizza.Data.Models;
 
 public class OrderDetail
