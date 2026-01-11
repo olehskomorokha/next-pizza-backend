@@ -23,6 +23,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\NextPizza.Data\NextPizza.Data.csproj" />
+      <ProjectReference Include="..\NextPizza.Services\NextPizza.Services.csproj" />
     </ItemGroup>
 
 </Project>

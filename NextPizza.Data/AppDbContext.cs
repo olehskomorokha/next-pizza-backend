@@ -7,13 +7,13 @@ public class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
     
-    DbSet<Pizza> Pizzas { get; set; }
-    DbSet<User> Users { get; set; }
-    DbSet<Order> Orders { get; set; }
-    DbSet<OrderDetailIngredient> OrderDetailIngredients { get; set; }
-    DbSet<OrderDetail> OrderDetails { get; set; }
-    DbSet<Ingredient> Ingredients { get; set; }
-    DbSet<PizzaIngredient> PizzaIngredients { get; set; }
+    public DbSet<Pizza> Pizzas { get; set; }
+    public DbSet<User> Users { get; set; }
+    public DbSet<Order> Orders { get; set; }
+    public DbSet<OrderDetailIngredient> OrderDetailIngredients { get; set; }
+    public DbSet<OrderDetail> OrderDetails { get; set; }
+    public DbSet<Ingredient> Ingredients { get; set; }
+    public DbSet<PizzaIngredient> PizzaIngredients { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
