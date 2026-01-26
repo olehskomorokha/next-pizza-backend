@@ -29,23 +29,31 @@ public class UserService : IUserService
         await _userRepository.AddAsync(UserMapper.MapToAddUserDto(user));
     }
 
-    public Task<IEnumerable<User>> GetAllAsync()
+    public async Task<IEnumerable<User>> GetAllAsync()
     {
-        var users = _userRepository.GetAllAsync();
+        var users = await _userRepository.GetAllAsync();
         return users;
     }
 
-    public Task<User> GetByIdAsync(int userId)
+    public async Task<User> GetByIdAsync(int userId)
     {
-        throw new System.NotImplementedException();    
+        var user = await _userRepository.GetByIdAsync(userId);
+        if (user is null)
+        {
+            throw new ArgumentException();
+        }
+
+        return user;
     }
 
-    public Task UpdateAsync(User user)
+    public async Task UpdateAsync(int id, UpdateUserDto userDto)
     {
-        throw new System.NotImplementedException();
+        var user = await GetByIdAsync(id);
+        await _userRepository.UpdateAsync(UserMapper.MapToUpdateUser(user, userDto));
     }
-    public Task DeleteAsync(User user)
+    public async Task DeleteAsync(int id)
     {
-        throw new System.NotImplementedException();
+        var user = await GetByIdAsync(id);
+        await _userRepository.DeleteAsync(user);
     }
 }

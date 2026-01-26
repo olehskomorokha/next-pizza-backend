@@ -30,4 +30,38 @@ public class UserMapper
             Password = user.Password
         };
     }
+
+    public static User MapToUpdateUser(User user, UpdateUserDto userDto)
+    {
+        if (userDto.FirstName != null)
+        {
+            user.FirstName = userDto.FirstName;
+        }
+
+        if (userDto.LastName != null)
+        {
+            user.LastName = userDto.LastName;
+        }
+
+        if (userDto.Email != null)
+        {
+            user.Email = userDto.Email;
+        }
+
+        if (userDto.Phone != null)
+        {
+            user.Phone = userDto.Phone;
+        }
+
+        if (userDto.Address != null)
+        {
+            user.Address = userDto.Address;
+        }
+
+        if (userDto.Password != null)
+        {
+            user.Password = userDto.Password;
+        }
+        return user;
+    }
 }

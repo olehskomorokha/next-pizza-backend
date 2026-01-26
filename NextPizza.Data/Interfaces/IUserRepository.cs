@@ -8,5 +8,5 @@ public interface IUserRepository
     public Task<IEnumerable<User>> GetAllAsync();
     public Task<User> GetByIdAsync(int id);
     public Task UpdateAsync(User user);
-    public void Delete(User user);
+    public Task DeleteAsync(User user);
 }

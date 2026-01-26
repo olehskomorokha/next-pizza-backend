@@ -14,7 +14,7 @@ public class UserRepository : IUserRepository
 
     public async Task AddAsync(User user)
     {
-        _context.Users.AddAsync(user);
+        await _context.Users.AddAsync(user);
         await _context.SaveChangesAsync();
     }
 
@@ -34,10 +34,10 @@ public class UserRepository : IUserRepository
         await _context.SaveChangesAsync();
     }
     
-    public void Delete(User user)
+    public async Task DeleteAsync(User user)
     {
         _context.Users.Remove(user);
-        _context.SaveChanges();
+        await _context.SaveChangesAsync();
     }
     
     
